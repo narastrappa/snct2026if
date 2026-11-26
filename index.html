@@ -623,6 +623,21 @@
       .prog-legenda { justify-content:flex-start; }
     }
 
+
+    /* Detalhes da programação */
+    .ev .ev-hora { font-size:13px; font-weight:700; opacity:.9; margin-top:6px; }
+    .ev-lista { list-style:none; margin:8px 0 0; padding:0; }
+    .ev-lista li { font-size:14px; font-weight:700; line-height:1.35; padding:7px 0; border-top:1px solid rgba(94,63,34,.18); }
+    .ev-lista li span { display:block; font-size:13px; font-weight:600; margin-top:2px; }
+    .prog-nota { margin:16px 0 0; color:#ffffff; font-size:15px; font-weight:700; font-style:italic; text-align:center; }
+
+    /* Botões com prazo encerrado */
+    .is-encerrado { position:relative; cursor:not-allowed; filter:grayscale(.85); opacity:.75; }
+    .is-encerrado:hover, .is-encerrado:focus-visible { transform:none; box-shadow:none; }
+    .is-encerrado::after { content:attr(data-aviso); position:absolute; left:50%; bottom:calc(100% + 10px); transform:translateX(-50%); background:var(--bg-dark); color:#ffffff; font-size:14px; font-weight:700; font-style:normal; white-space:nowrap; padding:8px 14px; border-radius:10px; box-shadow:0 6px 16px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:opacity .15s ease; z-index:5; }
+    .is-encerrado:hover::after, .is-encerrado:focus-visible::after, .is-encerrado:active::after { opacity:1; }
+    .is-encerrado:focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+
     /* Links Importantes */
     #links-importantes {
       background: var(--bg-light);
@@ -1240,25 +1255,26 @@
             <tbody>
               <tr>
                 <th scope="row"><span class="prog-turno">Manhã</span></th>
-                <td data-dia="Qua 02/12"><span class="ev ev-solenidade">Solenidade de abertura</span><span class="ev ev-mesa">Mesa-redonda<small>Ciências Delas: mulheres que transformam o mundo e inspiram novos futuros</small></span></td>
-                <td data-dia="Qui 03/12"><span class="ev ev-arte">Mostra Diversa Delas</span><span class="ev ev-arte">Equoterapia</span><span class="ev ev-arte">Exposição artística Mãos Femininas</span></td>
-                <td data-dia="Sex 04/12"><span class="ev ev-mesa">Palestra<small>Como a tecnologia influencia nossa atenção, memória, emoções e aprendizagem?</small></span><span class="ev ev-arte">Bingo</span><span class="ev ev-arte">Samba de Roda</span><span class="ev ev-solenidade">Cerimônia de encerramento</span></td>
+                <td data-dia="Qua 02/12"><span class="ev ev-solenidade">Solenidade de abertura<small class="ev-hora">8h às 9h · Auditório</small></span><span class="ev ev-mesa">Mesa-redonda<small>Ciências Delas: mulheres que transformam o mundo e inspiram novos futuros</small><small class="ev-hora">9h30 às 11h30 · Auditório</small></span></td>
+                <td data-dia="Qui 03/12"><span class="ev ev-arte">Mostra Diversa Delas<small class="ev-hora">10h às 17h</small></span><span class="ev ev-arte">Equoterapia<small class="ev-hora">10h às 11h30 · Em todo o campus</small></span><span class="ev ev-arte">Exposição artística Mãos Femininas</span><div class="ev ev-oficina">Oficinas<ul class="ev-lista"><li>Memórias em cena: o corpo, os objetos e as histórias da infância<span>8h às 10h · Sala 10</span></li><li>Da Internet para o Forno: Especial Natal<span>8h às 12h · Lab. de Processamento de Alimentos</span></li><li>Da literatura ao laboratório: lendo histórias sobre mulheres na Ciência<span>8h às 10h · Sala 12</span></li><li>Mulheres na Ciência das Proteínas: da extração à eletroforese<span>8h às 11h · Lab. de Química e Microbiologia</span></li><li>Memória Azul: cianotipia e memória afetiva<span>8h às 12h · Sala 25</span></li><li>Eternizando a Botânica: confecção de exsicatas<span>8h às 12h · Lab. de Biologia</span></li><li>Velas aromáticas com reaproveitamento de materiais<span>8h às 10h · Sala 27</span></li><li>Mulheres na Ciência do Cacau<span>8h às 10h · Sala 8</span></li></ul></div></td>
+                <td data-dia="Sex 04/12"><span class="ev ev-mesa">Palestra<small>Como a tecnologia influencia nossa atenção, memória, emoções e aprendizagem?</small><small class="ev-hora">8h às 10h · Auditório</small></span><span class="ev ev-arte">Bingo<small class="ev-hora">10h às 11h · Auditório</small></span><span class="ev ev-arte">Samba de Roda</span><span class="ev ev-solenidade">Premiação e cerimônia de encerramento<small class="ev-hora">11h às 12h · Auditório</small></span><div class="ev ev-oficina">Oficinas<ul class="ev-lista"><li>Ciência, negócios e inovação: engenheiras no mercado de sorvetes<span>2h de duração</span></li><li>Bebidas fermentadas<span>2h de duração · Lab. de Processamento de Alimentos</span></li><li>Alcançando vidas com a canção<span>3h de duração</span></li><li>Seu cérebro na era digital<span>2h de duração</span></li></ul></div></td>
               </tr>
               <tr>
                 <th scope="row"><span class="prog-turno">Tarde</span></th>
-                <td data-dia="Qua 02/12"><span class="ev ev-trabalhos">Apresentação de pôsteres</span><span class="ev ev-oficina">Oficinas</span></td>
-                <td data-dia="Qui 03/12"><span class="ev ev-arte">Mostra Diversa Delas</span><span class="ev ev-arte">Cine Negro Delas<small>Exibição de curtas e roda de conversa</small></span><span class="ev ev-oficina">Oficinas</span></td>
+                <td data-dia="Qua 02/12"><span class="ev ev-trabalhos">Apresentação de pôsteres e comunicação oral<small class="ev-hora">13h às 17h · Hall do prédio administrativo</small></span><div class="ev ev-oficina">Oficinas<small class="ev-hora">14h às 16h</small><ul class="ev-lista"><li>Corpo, voz e memória: meu EU em cena<span>Sala 25</span></li><li>Química do perfume<span>Lab. de Química e Microbiologia</span></li></ul></div></td>
+                <td data-dia="Qui 03/12"><span class="ev ev-arte">Mostra Diversa Delas<small class="ev-hora">Até 17h</small></span><span class="ev ev-arte">Cine Negro Delas<small>Exibição de curtas e roda de conversa</small><small class="ev-hora">13h às 16h · Auditório</small></span><div class="ev ev-oficina">Oficinas<ul class="ev-lista"><li>Espaço da Beleza: design de sobrancelhas e tranças<span>10h às 17h · Junto à Mostra Diversa Delas</span></li></ul></div></td>
                 <td data-dia="Sex 04/12"><span class="ev-vazio">Sem atividade</span></td>
               </tr>
               <tr>
                 <th scope="row"><span class="prog-turno">Noite</span></th>
-                <td data-dia="Qua 02/12"><span class="ev ev-solenidade">Solenidade de abertura</span><span class="ev ev-trabalhos">Apresentação de pôsteres</span></td>
-                <td data-dia="Qui 03/12"><span class="ev ev-oficina">Oficinas</span></td>
+                <td data-dia="Qua 02/12"><span class="ev ev-solenidade">Solenidade de abertura do noturno<small class="ev-hora">19h às 19h30 · Auditório</small></span><span class="ev ev-trabalhos">Apresentação de pôsteres e comunicação oral<small class="ev-hora">19h30 às 20h · Hall</small></span><span class="ev ev-arte">Alagoinhas que Canta<small>Formação de Coral Municipal</small><small class="ev-hora">20h às 21h30 · Auditório</small></span></td>
+                <td data-dia="Qui 03/12"><div class="ev ev-oficina">Oficinas<ul class="ev-lista"><li>Ritual dos Pés Ametista: ciência, tecnologia e inovação no cuidado natural<span>18h às 21h · Sala 25</span></li><li>Macramê<span>19h às 21h · Sala 27</span></li></ul></div></td>
                 <td data-dia="Sex 04/12"><span class="ev-vazio">Sem atividade</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="prog-nota">*A programação está em constante atualização</p>
         <ul class="prog-legenda" aria-label="Legenda das cores">
           <li><span class="sw ev-solenidade"></span>Solenidades e cerimônias</li>
           <li><span class="sw ev-mesa"></span>Mesa-redonda ou palestra</li>
@@ -1282,7 +1298,7 @@
             <img src="flyer-submissao-resumos.png" alt="Flyer de divulgação: Submissão de Resumos Expandidos SNCT 2026. Quem pode submeter: docentes, estudantes e pesquisadores do IF Baiano e colaboradores externos. Prazo de submissão: prorrogado até 22 de novembro. Formato: resumo expandido com no mínimo 3 e no máximo 5 páginas." class="link-card-image">
             <p class="link-card-desc">A Comissão Organizadora convida docentes, estudantes e pesquisadores a submeterem trabalhos na forma de resumos expandidos (mínimo 3 e máximo 5 páginas) para apresentação durante o evento. Prazo de submissão: <strong>prorrogado até 22 de novembro</strong>. Baixe o modelo oficial e envie pelo formulário abaixo.</p>
             <div class="link-card-actions">
-              <a href="https://forms.gle/G1Nf5C4wupZTRqfj6" target="_blank" rel="noopener" class="link-btn link-btn-primary">📝 Formulário de submissão</a>
+              <span class="link-btn link-btn-primary is-encerrado" role="link" aria-disabled="true" tabindex="0" data-aviso="Prazo já ultrapassado">📝 Formulário de submissão<span class="sr-only"> (prazo já ultrapassado)</span></span>
               <a href="modelo-resumo-expandido-snct2026.docx" download class="link-btn link-btn-secondary">📄 Baixar modelo de resumo</a>
             </div>
 
@@ -1301,7 +1317,7 @@
 
             <p class="docs-subtitle">Monitores voluntários</p>
             <div class="docs-grid">
-              <a href="https://forms.gle/Nzh3sWmNgN2kUG8s8" target="_blank" rel="noopener" class="doc-link"><span class="doc-link-icon">🙋</span> Inscrição para monitores voluntários</a>
+              <span class="doc-link is-encerrado" role="link" aria-disabled="true" tabindex="0" data-aviso="Prazo já ultrapassado"><span class="doc-link-icon">🙋</span> Inscrição para monitores voluntários<span class="sr-only"> (prazo já ultrapassado)</span></span>
             </div>
           </div>
         </div>
